@@ -14,16 +14,267 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      agents: {
+        Row: {
+          account_name: string
+          account_number: string
+          activated_at: string | null
+          agent_code: string
+          bank_name: string
+          city: string
+          created_at: string
+          email: string
+          full_name: string
+          phone: string
+          promo_code: string | null
+          status: string
+          user_id: string
+        }
+        Insert: {
+          account_name?: string
+          account_number?: string
+          activated_at?: string | null
+          agent_code?: string
+          bank_name?: string
+          city?: string
+          created_at?: string
+          email: string
+          full_name: string
+          phone?: string
+          promo_code?: string | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          account_name?: string
+          account_number?: string
+          activated_at?: string | null
+          agent_code?: string
+          bank_name?: string
+          city?: string
+          created_at?: string
+          email?: string
+          full_name?: string
+          phone?: string
+          promo_code?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      bookings: {
+        Row: {
+          agent_id: string | null
+          booking_ref: string
+          check_in: string
+          check_out: string
+          commission_amount: number
+          commission_rate: number
+          commission_status: string
+          created_at: string
+          guest_email: string
+          guest_name: string
+          guest_phone: string
+          guests: number
+          id: string
+          is_demo: boolean
+          nights: number
+          notes: string
+          promo_code: string | null
+          room_id: string
+          status: string
+          total: number
+        }
+        Insert: {
+          agent_id?: string | null
+          booking_ref?: string
+          check_in: string
+          check_out: string
+          commission_amount?: number
+          commission_rate?: number
+          commission_status?: string
+          created_at?: string
+          guest_email: string
+          guest_name: string
+          guest_phone: string
+          guests?: number
+          id?: string
+          is_demo?: boolean
+          nights: number
+          notes?: string
+          promo_code?: string | null
+          room_id: string
+          status?: string
+          total: number
+        }
+        Update: {
+          agent_id?: string | null
+          booking_ref?: string
+          check_in?: string
+          check_out?: string
+          commission_amount?: number
+          commission_rate?: number
+          commission_status?: string
+          created_at?: string
+          guest_email?: string
+          guest_name?: string
+          guest_phone?: string
+          guests?: number
+          id?: string
+          is_demo?: boolean
+          nights?: number
+          notes?: string
+          promo_code?: string | null
+          room_id?: string
+          status?: string
+          total?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bookings_agent_id_fkey"
+            columns: ["agent_id"]
+            isOneToOne: false
+            referencedRelation: "agents"
+            referencedColumns: ["user_id"]
+          },
+          {
+            foreignKeyName: "bookings_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "rooms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      onboarding_payments: {
+        Row: {
+          amount: number
+          created_at: string
+          gateway: string
+          id: string
+          paid_at: string | null
+          reference: string
+          status: string
+          user_id: string
+          verified: boolean
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          gateway?: string
+          id?: string
+          paid_at?: string | null
+          reference: string
+          status?: string
+          user_id: string
+          verified?: boolean
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          gateway?: string
+          id?: string
+          paid_at?: string | null
+          reference?: string
+          status?: string
+          user_id?: string
+          verified?: boolean
+        }
+        Relationships: []
+      }
+      rooms: {
+        Row: {
+          active: boolean
+          amenities: string[]
+          capacity: number
+          created_at: string
+          description: string
+          id: string
+          name: string
+          price: number
+          slug: string
+          sort: number
+        }
+        Insert: {
+          active?: boolean
+          amenities?: string[]
+          capacity?: number
+          created_at?: string
+          description?: string
+          id?: string
+          name: string
+          price: number
+          slug: string
+          sort?: number
+        }
+        Update: {
+          active?: boolean
+          amenities?: string[]
+          capacity?: number
+          created_at?: string
+          description?: string
+          id?: string
+          name?: string
+          price?: number
+          slug?: string
+          sort?: number
+        }
+        Relationships: []
+      }
+      settings: {
+        Row: {
+          commission_rate: number
+          id: number
+          onboarding_fee: number
+          updated_at: string
+        }
+        Insert: {
+          commission_rate?: number
+          id?: number
+          onboarding_fee?: number
+          updated_at?: string
+        }
+        Update: {
+          commission_rate?: number
+          id?: number
+          onboarding_fee?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "agent"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +401,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "agent"],
+    },
   },
 } as const
